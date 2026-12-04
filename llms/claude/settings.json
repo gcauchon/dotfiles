@@ -1,14 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "cleanupPeriodDays": 30,
   "env": {
     "SHELL": "/bin/zsh",
-    "BASH_DEFAULT_TIMEOUT_MS": "120000",
     "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1",
     "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1"
   },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "includeGitInstructions": false,
-  "attribution": false,
   "permissions": {
     "allow": [
       "Read",
@@ -19,12 +21,13 @@
       "Bash(git diff *)",
       "Bash(git log *)",
       "Bash(ls *)",
-      "Bash(find *)",
       "Bash(which *)",
       "Bash(rg *)",
       "Bash(jq *)",
-      "Bash(mise *)",
-      "Bash(tig *)",
+      "Bash(mise ls *)",
+      "Bash(mise current*)",
+      "Bash(mise which *)",
+      "Bash(mise doctor*)",
       "Bash(gh pr view *)",
       "Bash(gh pr list *)",
       "Bash(gh pr diff *)",
@@ -43,6 +46,9 @@
     "deny": [
       "Bash(git push --force*)",
       "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
       "Bash(git pf)",
       "Bash(git reset --hard*)",
       "Bash(git clean*)",
@@ -50,7 +56,14 @@
       "Bash(rm -rf /*)",
       "Bash(rm -rf ~*)",
       "Read(**/*.key)",
-      "Read(**/*.pem)"
+      "Read(**/*.pem)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.config/op/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.claude.json)",
+      "Read(~/.claude/.credentials.json)"
     ],
     "ask": [
       "Bash(git branch *)",
@@ -63,33 +76,19 @@
       "Bash(git rebase *)",
       "Bash(gh api *)",
       "Read(**/.env)",
+      "Read(**/.env.*)",
       "Read(**/secrets/**)",
       "Read(**/credentials/**)"
     ],
     "defaultMode": "plan",
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "opusplan",
-  "worktree": {
-    "baseRef": "fresh"
-  },
-  "workflowKeywordTriggerEnabled": false,
+  "model": "fable",
   "fallbackModel": [
     "sonnet",
     "haiku"
   ],
   "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup|resume|clear",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh $HOME/.claude/scripts/hooks/session-context.sh"
-          }
-        ]
-      }
-    ],
     "Notification": [
       {
         "matcher": "permission_prompt|idle_prompt|agent_needs_input",
@@ -103,7 +102,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|NotebookEdit",
         "hooks": [
           {
             "type": "command",
@@ -113,6 +112,10 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
     "command": "sh $HOME/.claude/scripts/status-line.sh"
@@ -131,49 +134,7 @@
   },
   "outputStyle": "voice-and-format",
   "sandbox": {
-    "enabled": true,
-    "network": {
-      "allowedDomains": [
-        "github.com",
-        "githubusercontent.com",
-        "npmjs.org",
-        "atlassian.com"
-      ],
-      "allowUnixSockets": [
-        "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-      ]
-    },
-    "credentials": {
-      "files": [
-        {
-          "path": "~/.ssh",
-          "mode": "deny"
-        },
-        {
-          "path": "~/.aws/credentials",
-          "mode": "deny"
-        },
-        {
-          "path": "~/.claude/.credentials.json",
-          "mode": "deny"
-        },
-        {
-          "path": "~/.docker/config.json",
-          "mode": "deny"
-        },
-        {
-          "path": "~/.config/gh",
-          "mode": "deny"
-        },
-        {
-          "path": "~/.claude.json",
-          "mode": "deny"
-        }
-      ]
-    },
-    "excludedCommands": [
-      "gh *"
-    ]
+    "enabled": false
   },
   "effortLevel": "high",
   "pluginConfigs": {
