@@ -127,23 +127,23 @@ map('n', '<leader>s', ':w<CR>')
 
 Keymap groups (registered in which-key, `ui.lua`):
 
-| Prefix      | Purpose                     |
-| ----------- | --------------------------- |
-| `<leader>a` | AI (Claude Code)            |
-| `<leader>f` | Find (mini.pick)            |
-| `<leader>g` | Git (fugitive) / Grep       |
-| `<leader>h` | Git hunks (gitsigns)        |
-| `<leader>l` | Lazy                        |
-| `<leader>m` | Mason                       |
-| `<leader>s` | Save                        |
-| `<leader>t` | File tree (mini.files)      |
-| `<leader>v` | Buffer delete               |
-| `<leader>x` | Cut (delete into register)  |
-| `<leader>e` | Diagnostic float / loclist  |
-| `<leader>q` | Quickfix                    |
-| `<leader>c` | Clear search highlight      |
-| `]b` / `[b` | Buffer next/prev            |
-| `]d` / `[d` | Diagnostic next/prev        |
+| Prefix      | Purpose                    |
+| ----------- | -------------------------- |
+| `<leader>a` | AI (Claude Code)           |
+| `<leader>f` | Find (mini.pick)           |
+| `<leader>g` | Git (fugitive) / Grep      |
+| `<leader>h` | Git hunks (gitsigns)       |
+| `<leader>l` | Lazy                       |
+| `<leader>m` | Mason                      |
+| `<leader>s` | Save                       |
+| `<leader>t` | File tree (mini.files)     |
+| `<leader>v` | Buffer delete              |
+| `<leader>x` | Cut (delete into register) |
+| `<leader>e` | Diagnostic float / loclist |
+| `<leader>q` | Quickfix                   |
+| `<leader>c` | Clear search highlight     |
+| `]b` / `[b` | Buffer next/prev           |
+| `]d` / `[d` | Diagnostic next/prev       |
 
 ## Autocommands
 
@@ -192,7 +192,7 @@ Set via the Lua API only:
 2. Return a lazy.nvim spec table
 3. Use lazy-loading (`event`, `cmd`, `keys`) when the plugin doesn't need to be always on
 4. Register any new `<leader>` groups in `ui.lua` which-key config
-5. Document the addition in `CLAUDE.md`
+5. Update `AGENTS.md` only if the plugin changes the documented architecture (finder, completion, LSP setup, IDE integration)
 
 ## Reference
 
