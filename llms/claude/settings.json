@@ -50,8 +50,8 @@
       "Bash(sudo *)",
       "Bash(rm -rf /*)",
       "Bash(rm -rf ~*)",
-      "Read(**/*.key)",
-      "Read(**/*.pem)",
+      "Read(//**/*.key)",
+      "Read(//**/*.pem)",
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
       "Read(~/.config/gh/**)",
@@ -70,10 +70,10 @@
       "Bash(git push *)",
       "Bash(git rebase *)",
       "Bash(gh api *)",
-      "Read(**/.env)",
-      "Read(**/.env.*)",
-      "Read(**/secrets/**)",
-      "Read(**/credentials/**)"
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(//**/secrets/**)",
+      "Read(//**/credentials/**)"
     ],
     "defaultMode": "plan",
     "disableBypassPermissionsMode": "disable"
