@@ -133,4 +133,4 @@ if [ -n "$ctx_str" ]; then
   line2="${line2}"'\033[38;2;156;162;175mctx \033[0m'"$ctx_str"
   [ -n "$ctx_tokens_str" ] && line2="${line2}"' \033[2m\033[38;2;156;162;175m('"$ctx_tokens_str"')\033[0m'
 fi
-[ -n "$line2" ] && printf '%b' "$line2"
+if [ -n "$line2" ]; then printf '%b' "$line2"; fi
