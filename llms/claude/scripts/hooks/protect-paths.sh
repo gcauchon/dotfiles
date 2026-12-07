@@ -1,11 +1,11 @@
 #!/bin/sh
-# PreToolUse hook (matcher: Edit|Write).
+# PreToolUse hook (matcher: Edit|Write|NotebookEdit).
 # Blocks edits to generated, managed, or secret files. Exit 2 = block, stderr goes back to Claude.
 # Blocked: .git/, node_modules/, *.lock, lazy-lock.json, .env and .env.* (e.g. .env.local).
 # Allowed: .env.template, .env.example, .env.sample.
 
 PAYLOAD=$(cat)
-FILE_PATH=$(printf '%s' "$PAYLOAD" | jq -r '.tool_input.file_path // .tool_input.path // ""' 2>/dev/null)
+FILE_PATH=$(printf '%s' "$PAYLOAD" | jq -r '.tool_input.file_path // .tool_input.notebook_path // .tool_input.path // ""' 2>/dev/null)
 
 [ -n "$FILE_PATH" ] || exit 0
 
