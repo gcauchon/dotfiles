@@ -35,8 +35,8 @@
       "WebFetch(domain:raw.githubusercontent.com)",
       "WebFetch(domain:hub.docker.com)",
       "WebFetch(domain:postgresql.org)",
-      "mcp__context7__query-docs",
-      "mcp__context7__resolve-library-id"
+      "Bash(ctx7 library *)",
+      "Bash(ctx7 docs *)"
     ],
     "deny": [
       "Bash(git push --force*)",
