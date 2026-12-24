@@ -29,3 +29,8 @@ echo " Docker credentials (keychain-backed):"
 echo "-------------------------------------------"
 echo " docker login <registry>   # tokens land in the macOS Keychain, never in docker/config.json"
 echo ""
+
+echo " Context7 CLI (higher rate limits):"
+echo "-------------------------------------------"
+echo " ctx7 login"
+echo ""

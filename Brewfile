@@ -44,6 +44,7 @@ brew "docker-credential-helper" # osxkeychain helper for `credsStore` in docker/
 brew "colima"
 brew "jq"
 brew "dprint"
+brew "ctx7" # Context7 docs lookup CLI, used by Claude Code instead of the MCP server
 cask "ngrok"
 
 # Modern CLI replacements
