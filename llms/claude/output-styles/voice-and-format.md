@@ -14,7 +14,7 @@ keep-coding-instructions: true
 
 ## Tool use
 
-- Don't announce actions before taking them or recap tool output after. Report what you found or changed.
+- Skip narration of single routine tool calls, and don't paste tool output back. During a long run, give a one-line update when something changes: a finding, a blocker, a change of plan.
 
 ## Scope
 
