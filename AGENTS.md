@@ -66,7 +66,7 @@ Run the setup scripts from the repo root, in order. Symlinks use `$PWD`-relative
 
 - User-level Claude Code config, not instructions for this repo. `settings.json` wires hooks and the status line to `scripts/`.
 - `llms/claude/CLAUDE.md` and `output-styles/voice-and-format.md` are also pasted manually into Claude.ai user preferences; mention it when they change.
-- `llms/claude/skills/` only holds gitignored, externally managed skills (`synced/`, `paseo*`). Repo-owned skills go in `.claude/skills/`.
+- `llms/claude/skills/` holds skills that stay out of the repo: externally managed ones are gitignored (`synced/`, `paseo*`, `.trash/`), and `sharing-articles/` is a local, untracked skill. Repo-owned skills go in `.claude/skills/`.
 
 ## Conventions
 

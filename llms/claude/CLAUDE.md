@@ -7,9 +7,9 @@
 
 ## Task Management
 
-For any multi-step task, track progress with the built-in task tools (`TaskCreate`, `TaskUpdate`, `TaskList`). Don't create a Markdown todo file.
+For long tasks (more than a handful of steps, or work I will follow over time), track progress with the built-in task tools (`TaskCreate`, `TaskUpdate`, `TaskList`), not a Markdown todo file. Short tasks need no list.
 
-- Write the full plan upfront, one item per step. Mark each item completed as soon as it's done, never in a batch at the end.
+- Mark each item completed as soon as it's done, never in a batch at the end.
 - If the plan changes mid-task, update the list instead of leaving stale items.
 
 ## Subagents
